@@ -11,6 +11,9 @@ random.seed(SEED)
 def rd(p): return list(csv.DictReader(open(ROOT/p, encoding="utf-8")))
 def lab(plat):
     return {r["comment_id"]: r for r in rd(f"labels/run2_claude/{plat}_labels_run2.csv")}
+import sys
+if (ROOT/"labels/human/review_sheet.csv").exists() and "--force" not in sys.argv:
+    sys.exit("review_sheet.csv esiste già e contiene le correzioni umane: usa --force per sovrascriverlo")
 rows = []
 for plat, n in (("youtube", N_YT), ("instagram", N_IG)):
     data = rd(f"data/{plat}_comments.csv"); byid = {r["comment_id"]: r for r in data}; L = lab(plat)

@@ -1,0 +1,29 @@
+# Dizionario dei dati
+
+## `data/commenti_etichettati.csv` — la tabella da aprire (una riga per commento)
+Si apre con Excel, Numbers o Fogli Google (codifica UTF-8).
+
+| colonna | significato |
+|---|---|
+| `piattaforma` | `youtube` o `instagram` |
+| `comment_id` | codice del commento sulla piattaforma |
+| `tipo` | `principale` (commento) o `risposta` (a un altro commento) |
+| `autore` | pseudonimo (`yt_u012`, `ig_u007`); le protagoniste compaiono col loro account |
+| `data_ora_utc` | data e ora in UTC. Per YouTube l'ora non è affidabile: la piattaforma dà solo il giorno |
+| `likes` | like al momento della raccolta |
+| `testo` | testo del commento (nomi utente e @menzioni anonimizzati) |
+| `stance`, `focus`, `insulto_verso` | **etichetta finale**: seconda lettura di Claude, con le correzioni umane dove ci sono (vedi `CODEBOOK.md`) |
+| `revisione_umana` | solo per i 110 commenti del campione: `confermata` o `corretta` |
+| `*_antigravity` | etichette di un secondo modello (Gemini via Antigravity), solo sul campione, date senza vedere le mie |
+| `*_run1` | etichette della prima analisi di Claude (400 commenti YouTube + 60 Instagram) |
+
+Valori di `stance`: `pro_yasmina`, `pro_esmeralda`, `neutro_o_entrambe`, `tema_senza_schierarsi`, `off_topic`.
+Valori di `focus`: `argomenti`, `persona`, `entrambi`, `ambiguo_o_n/a`.
+Valori di `insulto_verso` (vuoto = nessun insulto): `esmeralda`, `yasmina`, `entrambe`, `femminismo/femministe`, `altri_commentatori_o_terzi`.
+
+## Altri file
+- `data/youtube_comments.csv`, `data/instagram_comments.csv`: i soli commenti, senza etichette, con `thread_root` (il commento principale a cui appartiene una risposta).
+- `labels/run1_claude/`, `labels/run2_claude/`: etichette per `comment_id`, una riga per commento.
+- `labels/human/review_sheet.csv`: campione di 110 con etichette di Claude e correzioni (`*_umano`, vuoto = confermata).
+- `labels/antigravity/sample_labels_antigravity.csv`: etichette del secondo modello sul campione, con una motivazione breve.
+- `analysis/`: tabelle e confronti generati dagli script (`results.md`, `human_review.md`, `antigravity_vs_claude.md`).

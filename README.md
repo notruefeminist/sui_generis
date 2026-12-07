@@ -1,59 +1,92 @@
-# Commenti al dialogo Pani–Moretti ("Sui Generis", Torino): replication package
+# Commenti al dialogo Pani–Moretti ("Sui Generis", Torino)
 
-Analisi della ricezione pubblica del dialogo tra Yasmina Pani e Esmeralda Moretti, a partire dai commenti
-al video su YouTube e al reel di Yasmina su Instagram. Domanda di partenza: c'è stata una "shitstorm"
-contro una delle due?  **Questo repository contiene i dati, il codebook, le etichette e gli script per
-rifare l'analisi e controllarla.**
+**C'è stata una "shitstorm"?** Questo repository contiene i dati, le regole di lettura, le etichette e gli script di
+un'analisi dei commenti al dialogo tra Yasmina Pani e Esmeralda Moretti (video YouTube e reel Instagram), così che
+chiunque possa controllarla, contestarla o rifarla.
 
-> Le etichette sono state assegnate da un modello (Claude) e controllate a mano su un campione.
-> Non sono verità: vedi `analysis/` per l'accordo con le etichette umane e i limiti.
+> Le etichette le ha assegnate un modello (Claude), sono state riviste a mano su un campione e confrontate con un
+> secondo modello. Non sono verità: leggi i [limiti](#limiti).
 
-## Contenuto
-| cartella | cosa c'è |
+## Risultati in breve
+Dati raccolti il 7 dicembre 2026: **497 commenti YouTube** e **72 Instagram**.
+
+| | YouTube (497) | Instagram (72) |
+|---|---|---|
+| pro Yasmina | 264 (53%) | 39 (54%) |
+| pro Esmeralda | 118 (24%) | 9 (12%) |
+| sul tema, senza schierarsi | 56 (11%) | 2 (3%) |
+| neutro / critico verso entrambe | 14 (3%) | 2 (3%) |
+| fuori tema | 45 (9%) | 20 (28%) |
+| commenti con un insulto | 42 (8,5%) | 2 (2,8%) |
+
+Insulti su YouTube per bersaglio: 13 verso Esmeralda, 5 verso Yasmina, 21 verso altri commentatori o terzi, 2 verso il
+femminismo, 1 verso entrambe. Tabelle complete: [`analysis/results.md`](analysis/results.md).
+
+**Quanto sono affidabili le etichette**
+- Prima e seconda lettura di Claude (sui commenti in comune): stance 84%, focus 81%, insulti 90% di accordo.
+- Revisione umana di 110 commenti: confermate 109 (stance), 110 (focus), 108 (insulto). Partendo dalle etichette di
+  Claude la conferma è una stima per eccesso.
+- Secondo modello (Gemini, via Antigravity), indipendente, sugli stessi 110: stance 63% (κ 0,49), focus 78% (κ 0,66),
+  insulto 91% (κ 0,62). Quando entrambi i modelli prendono posizione, 48 volte su 49 vanno nella stessa direzione.
+  Il disaccordo principale: un commento che difende una tesi senza giudicare le persone, si schiera o no?
+
+Cosa se ne ricava sulla "shitstorm" non lo decide questo repository: i criteri non sono condivisi. I dati sono qui perché
+ciascuno possa valutare.
+
+## Per iniziare, senza saper programmare
+1. Apri [`data/commenti_etichettati.csv`](data/commenti_etichettati.csv) e scaricalo (pulsante "Download raw file").
+2. Aprilo con Excel, Numbers o Fogli Google: una riga per commento, con testo ed etichette.
+3. Leggi il significato delle colonne in [`DIZIONARIO_DATI.md`](DIZIONARIO_DATI.md) e le regole in [`CODEBOOK.md`](CODEBOOK.md).
+4. Non sei d'accordo con un'etichetta? Apri una *issue* indicando `comment_id` e cosa cambieresti.
+
+## Cosa c'è dentro
+| cartella o file | contenuto |
 |---|---|
-| `CODEBOOK.md` | definizioni di stance, focus, insulto |
-| `data/` | commenti **pseudonimizzati** (YouTube 497, Instagram 72) |
+| `data/commenti_etichettati.csv` | **la tabella principale**: testo + tutte le etichette |
+| `DIZIONARIO_DATI.md` | significato di ogni colonna |
+| `CODEBOOK.md` | definizioni di stance, focus e insulto |
+| `data/` | commenti anonimizzati (YouTube, Instagram) |
 | `labels/run1_claude/` | prima analisi (dataset parziale, senza codebook scritto) |
 | `labels/run2_claude/` | seconda analisi, con codebook, su tutto il dataset |
-| `labels/human/`  | campione casuale (110) con etichette di Claude, riviste a mano |
-| `scripts/` | download → dataset → analisi → confronto umano/Claude |
-| `analysis/` | tabelle (`results.md`) ed esito della revisione umana (`human_review.md`) |
+| `labels/human/` | campione di 110 commenti con le correzioni umane |
+| `labels/antigravity/` | etichette del secondo modello sul campione |
+| `analysis/` | tabelle e confronti |
+| `scripts/` | script per scaricare, costruire, analizzare e confrontare |
 
-## Come è stato raccolto
+## Come sono stati raccolti i dati
 - **YouTube** (video `ad--4oayuvc`): `yt-dlp --skip-download --write-comments`. Con `comment_sort=top` YouTube si
-  ferma a 400 commenti; con `comment_sort=new` arriva a 497. Il dataset è l'unione (497).
-- **Instagram** (post `DgiEr8dIKRd`): API web privata con cookie di sessione, via lo script `ig-comments`
-  (repo separato dell'autrice). 72 commenti raccolti il 7/12/2026; i commenti nascosti o filtrati da Instagram
-  non sono recuperabili (la prima run ne contava 5 in più nel totale dichiarato).
-- Raccolta: 30 novembre – 7 dicembre 2026. I commenti cambiano nel tempo; non si vedono quelli cancellati.
+  ferma a 400 commenti; con `comment_sort=new` arriva a 497. Il dataset è l'unione.
+- **Instagram** (post `DgiEr8dIKRd`): API web privata con cookie di sessione, tramite uno script di esportazione
+  (non incluso). 72 commenti. I commenti nascosti o filtrati dalla piattaforma non sono recuperabili.
+- Fotografia del 30 novembre – 7 dicembre 2026: i commenti cambiano e quelli cancellati non si vedono.
 
 ## Privacy
-Commenti pubblici, ma sono dati personali di terzi. I nomi utente sono sostituiti da `yt_uNNN` / `ig_uNNN`,
-le @menzioni da pseudonimi, e sono stati rimossi nomi completi, foto e link ai profili. Restano in chiaro solo gli
-account delle due protagoniste. **Il testo dei commenti non può essere reso davvero anonimo**: chi cerca la frase
-online può ritrovare l'autore. Se sei l'autore di un commento e vuoi che sia rimosso, apri una issue.
-I dati grezzi con i nomi reali non sono nel repository.
+Commenti pubblici, ma dati personali di terzi. Nomi utente e @menzioni sono sostituiti da pseudonimi (`yt_uNNN`,
+`ig_uNNN`); nomi completi, foto e link ai profili sono rimossi, e alcuni nomi propri citati nei testi sono oscurati.
+Restano in chiaro solo gli account delle due protagoniste. **Il testo non si può rendere davvero anonimo**: chi cerca una
+frase online può ritrovare l'autore. Se sei l'autore di un commento e vuoi toglierlo, apri una issue. I dati grezzi con i
+nomi reali non sono nel repository.
 
 ## Rifare l'analisi
+Servono solo Python 3 e nessuna libreria esterna.
 ```bash
-python3 -I scripts/analyze.py          # tabelle Run 2 e accordo Run 1 vs Run 2  -> analysis/results.md
-python3 -I scripts/make_sample.py      # ri-estrae il campione (seed fisso)
-python3 -I scripts/compare_human.py    # esito della revisione umana (review_sheet.csv)
+python3 -I scripts/build_merged.py       # ricostruisce data/commenti_etichettati.csv
+python3 -I scripts/analyze.py            # tabelle e confronto Run 1 vs Run 2 -> analysis/results.md
+python3 -I scripts/compare_human.py      # esito della revisione umana -> analysis/human_review.md
+python3 -I scripts/compare_models.py labels/antigravity/sample_labels_antigravity.csv antigravity
+python3 -I scripts/label_with_llm.py ... # etichetta con un LLM locale o remoto (vedi l'intestazione dello script)
 ```
 `scripts/build_dataset.py` ricostruisce `data/` dai dati grezzi, che per privacy non sono pubblicati: chi vuole
-replicare da zero deve riscaricarli (comandi sopra) e può ottenere pseudonimi diversi.
+rifare tutto da zero deve riscaricarli e potrà ottenere pseudonimi diversi.
 
 ## Limiti
-- Revisione umana: una sola persona, su etichette già proposte da Claude (ancoraggio). La quota di conferma è una stima per eccesso, non un accordo indipendente: nessun κ.
-- Run 1 e Run 2 sono dello stesso modello: l'accordo tra le due misura stabilità, non correttezza.
+- Revisione umana: una sola persona, su etichette già proposte da Claude (ancoraggio), su 110 commenti.
+- Il secondo modello è uno solo e il confronto riguarda solo il campione.
+- Run 1 e Run 2 sono dello stesso modello: il loro accordo misura la stabilità, non la correttezza.
 - Un commento non è una persona: pochi account scrivono molti commenti.
-- Campione = chi commenta, non il pubblico. Nessun dato su altre piattaforme, storie o messaggi privati.
-- "Shitstorm" non ha una definizione operativa condivisa: il repo fornisce i dati, non il verdetto.
+- Chi commenta non rappresenta il pubblico. Non ci sono dati su altre piattaforme, storie o messaggi privati.
+- "Shitstorm" non ha una definizione operativa condivisa.
 
 ## Licenza
-- Codice (`scripts/`): MIT (`LICENSE`).
-- Etichette, codebook, analisi: CC BY 4.0 (`LICENSE-DATA.md`). I testi dei commenti restano degli autori originali.
-
-## Controlli con altri modelli
-Secondo codificatore indipendente (Antigravity/Gemini) sul campione di 110, senza vedere le etichette di Claude:
-`labels/antigravity/`, confronto in `analysis/antigravity_vs_claude.md` (script `scripts/compare_models.py`).
+Codice (`scripts/`): MIT (`LICENSE`). Etichette, codebook e analisi: CC BY 4.0 (`LICENSE-DATA.md`). I testi dei
+commenti restano degli autori originali. Analisi e codice prodotti con l'aiuto di Claude.
