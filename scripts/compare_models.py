@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
 """Confronto tra un secondo modello (etichette indipendenti sul campione) e Claude Run 2 / revisione umana.
-Uso: python3 -I scripts/compare_models.py labels/<modello>/sample_labels_<modello>.csv <nome>
-Output: analysis/<nome>_vs_claude.md"""
+Uso: python3 -I scripts/compare_models.py etichette/<modello>/sample_labels_<modello>.csv <nome>
+Output: analisi/<nome>_vs_claude.md"""
 import csv, sys, collections
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 src, name = sys.argv[1], sys.argv[2]
 def rd(p): return list(csv.DictReader(open(ROOT/p, encoding="utf-8-sig")))
 other = {r["comment_id"]: r for r in rd(src)}
-review = {r["comment_id"]: r for r in rd("labels/human/review_sheet.csv")}
-text = {r["comment_id"]: r["testo"] for p in ("youtube","instagram") for r in rd(f"data/{p}_comments.csv")}
+review = {r["comment_id"]: r for r in rd("etichette/human/review_sheet.csv")}
+text = {r["comment_id"]: r["testo"] for p in ("youtube","instagram") for r in rd(f"dati/{p}_comments.csv")}
 V = {"stance":{"pro_yasmina","pro_esmeralda","neutro_o_entrambe","tema_senza_schierarsi","off_topic"},
      "focus":{"argomenti","persona","entrambi","ambiguo_o_n/a"},
      "insulto_verso":{"","esmeralda","yasmina","entrambe","femminismo/femministe","altri_commentatori_o_terzi"}}
@@ -37,5 +37,5 @@ out.append("## Disaccordi su stance\n")
 for i in ids:
     if other[i]["stance"].strip()!=final(i,"stance"):
         out.append(f"- {name}={other[i]['stance']} · Claude={final(i,'stance')} — {text[i][:170]!r} — motivo {name}: {other[i].get('motivazione_breve','')}")
-(ROOT/"analysis"/f"{name}_vs_claude.md").write_text("\n".join(out)+"\n",encoding="utf-8")
+(ROOT/"analisi"/f"{name}_vs_claude.md").write_text("\n".join(out)+"\n",encoding="utf-8")
 print("\n".join(out))

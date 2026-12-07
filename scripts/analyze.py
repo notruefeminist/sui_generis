@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Tabelle della Run 2 + confronto Run 1 vs Run 2 sui commenti in comune.
-Uso: python3 -I scripts/analyze.py   ->  analysis/results.md"""
+Uso: python3 -I scripts/analyze.py   ->  analisi/results.md"""
 import csv, collections
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
@@ -13,8 +13,8 @@ def norm(s): return "neutro_o_entrambe" if s == "neutro_o_critico_misto" else s
 
 out = ["# Risultati (generati da scripts/analyze.py)\n"]
 for plat in ("youtube","instagram"):
-    r2 = rd(f"labels/run2_claude/{plat}_labels_run2.csv"); r1 = rd(f"labels/run1_claude/{plat}_labels_run1.csv")
-    data = rd(f"data/{plat}_comments.csv")
+    r2 = rd(f"etichette/run2_claude/{plat}_labels_run2.csv"); r1 = rd(f"etichette/run1_claude/{plat}_labels_run1.csv")
+    data = rd(f"dati/{plat}_comments.csv")
     n = len(r2)
     out.append(f"\n## {plat.capitalize()} — Run 2 (n = {n})\n")
     out.append("### Stance × focus\n\n| stance | " + " | ".join(FOCI) + " | totale | % |\n|---|" + "---|"*(len(FOCI)+2))
@@ -34,5 +34,5 @@ for plat in ("youtube","instagram"):
     # stance Y vs E: solo quando schierati
     out.append(f"\nDistribuzione stance Run 1 (stessi commenti): " + ", ".join(f"{s}={sum(1 for i in common if norm(r1[i]['stance'])==s)}" for s in STANCES))
     out.append(f"Distribuzione stance Run 2 (stessi commenti): " + ", ".join(f"{s}={sum(1 for i in common if r2[i]['stance']==s)}" for s in STANCES))
-(ROOT/"analysis"/"results.md").write_text("\n".join(out)+"\n", encoding="utf-8")
+(ROOT/"analisi"/"results.md").write_text("\n".join(out)+"\n", encoding="utf-8")
 print("\n".join(out))

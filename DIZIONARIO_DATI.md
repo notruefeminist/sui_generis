@@ -1,6 +1,6 @@
 # Dizionario dei dati
 
-## `data/commenti_etichettati.csv` — la tabella da aprire (una riga per commento)
+## `dati/commenti_etichettati.csv` — la tabella da aprire (una riga per commento)
 Si apre con Excel, Numbers o Fogli Google (codifica UTF-8).
 
 | colonna | significato |
@@ -22,8 +22,8 @@ Valori di `focus`: `argomenti`, `persona`, `entrambi`, `ambiguo_o_n/a`.
 Valori di `insulto_verso` (vuoto = nessun insulto): `esmeralda`, `yasmina`, `entrambe`, `femminismo/femministe`, `altri_commentatori_o_terzi`.
 
 ## Altri file
-- `data/youtube_comments.csv`, `data/instagram_comments.csv`: i soli commenti, senza etichette, con `thread_root` (il commento principale a cui appartiene una risposta).
-- `labels/run1_claude/`, `labels/run2_claude/`: etichette per `comment_id`, una riga per commento.
-- `labels/human/review_sheet.csv`: campione di 110 con etichette di Claude e correzioni (`*_umano`, vuoto = confermata).
-- `labels/antigravity/sample_labels_antigravity.csv`: etichette del secondo modello sul campione, con una motivazione breve.
-- `analysis/`: tabelle e confronti generati dagli script (`results.md`, `human_review.md`, `antigravity_vs_claude.md`).
+- `dati/youtube_comments.csv`, `dati/instagram_comments.csv`: i soli commenti, senza etichette, con `thread_root` (il commento principale a cui appartiene una risposta).
+- `etichette/run1_claude/`, `etichette/run2_claude/`: etichette per `comment_id`, una riga per commento.
+- `etichette/human/review_sheet.csv`: campione di 110 con etichette di Claude e correzioni (`*_umano`, vuoto = confermata).
+- `etichette/antigravity/sample_labels_antigravity.csv`: etichette del secondo modello sul campione, con una motivazione breve.
+- `analisi/`: tabelle e confronti generati dagli script (`results.md`, `human_review.md`, `antigravity_vs_claude.md`).

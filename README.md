@@ -20,7 +20,7 @@ Dati raccolti il 7 dicembre 2026: **497 commenti YouTube** e **72 Instagram**.
 | commenti con un insulto | 42 (8,5%) | 2 (2,8%) |
 
 Insulti su YouTube per bersaglio: 13 verso Esmeralda, 5 verso Yasmina, 21 verso altri commentatori o terzi, 2 verso il
-femminismo, 1 verso entrambe. Tabelle complete: [`analysis/results.md`](analysis/results.md).
+femminismo, 1 verso entrambe. Tabelle complete: [`analisi/results.md`](analisi/results.md).
 
 **Quanto sono affidabili le etichette**
 - Prima e seconda lettura di Claude (sui commenti in comune): stance 84%, focus 81%, insulti 90% di accordo.
@@ -34,7 +34,7 @@ Cosa se ne ricava sulla "shitstorm" non lo decide questo repository: i criteri n
 ciascuno possa valutare.
 
 ## Per iniziare, senza saper programmare
-1. Apri [`data/commenti_etichettati.csv`](data/commenti_etichettati.csv) e scaricalo (pulsante "Download raw file").
+1. Apri [`dati/commenti_etichettati.csv`](dati/commenti_etichettati.csv) e scaricalo (pulsante "Download raw file").
 2. Aprilo con Excel, Numbers o Fogli Google: una riga per commento, con testo ed etichette.
 3. Leggi il significato delle colonne in [`DIZIONARIO_DATI.md`](DIZIONARIO_DATI.md) e le regole in [`CODEBOOK.md`](CODEBOOK.md).
 4. Non sei d'accordo con un'etichetta? Apri una *issue* indicando `comment_id` e cosa cambieresti.
@@ -42,15 +42,15 @@ ciascuno possa valutare.
 ## Cosa c'è dentro
 | cartella o file | contenuto |
 |---|---|
-| `data/commenti_etichettati.csv` | **la tabella principale**: testo + tutte le etichette |
+| `dati/commenti_etichettati.csv` | **la tabella principale**: testo + tutte le etichette |
 | `DIZIONARIO_DATI.md` | significato di ogni colonna |
 | `CODEBOOK.md` | definizioni di stance, focus e insulto |
-| `data/` | commenti anonimizzati (YouTube, Instagram) |
-| `labels/run1_claude/` | prima analisi (dataset parziale, senza codebook scritto) |
-| `labels/run2_claude/` | seconda analisi, con codebook, su tutto il dataset |
-| `labels/human/` | campione di 110 commenti con le correzioni umane |
-| `labels/antigravity/` | etichette del secondo modello sul campione |
-| `analysis/` | tabelle e confronti |
+| `dati/` | commenti anonimizzati (YouTube, Instagram) |
+| `etichette/run1_claude/` | prima analisi (dataset parziale, senza codebook scritto) |
+| `etichette/run2_claude/` | seconda analisi, con codebook, su tutto il dataset |
+| `etichette/human/` | campione di 110 commenti con le correzioni umane |
+| `etichette/antigravity/` | etichette del secondo modello sul campione |
+| `analisi/` | tabelle e confronti |
 | `scripts/` | script per scaricare, costruire, analizzare e confrontare |
 
 ## Come sono stati raccolti i dati
@@ -70,13 +70,13 @@ nomi reali non sono nel repository.
 ## Rifare l'analisi
 Servono solo Python 3 e nessuna libreria esterna.
 ```bash
-python3 -I scripts/build_merged.py       # ricostruisce data/commenti_etichettati.csv
-python3 -I scripts/analyze.py            # tabelle e confronto Run 1 vs Run 2 -> analysis/results.md
-python3 -I scripts/compare_human.py      # esito della revisione umana -> analysis/human_review.md
-python3 -I scripts/compare_models.py labels/antigravity/sample_labels_antigravity.csv antigravity
+python3 -I scripts/build_merged.py       # ricostruisce dati/commenti_etichettati.csv
+python3 -I scripts/analyze.py            # tabelle e confronto Run 1 vs Run 2 -> analisi/results.md
+python3 -I scripts/compare_human.py      # esito della revisione umana -> analisi/human_review.md
+python3 -I scripts/compare_models.py etichette/antigravity/sample_labels_antigravity.csv antigravity
 python3 -I scripts/label_with_llm.py ... # etichetta con un LLM locale o remoto (vedi l'intestazione dello script)
 ```
-`scripts/build_dataset.py` ricostruisce `data/` dai dati grezzi, che per privacy non sono pubblicati: chi vuole
+`scripts/build_dataset.py` ricostruisce `dati/` dai dati grezzi, che per privacy non sono pubblicati: chi vuole
 rifare tutto da zero deve riscaricarli e potrà ottenere pseudonimi diversi.
 
 ## Limiti

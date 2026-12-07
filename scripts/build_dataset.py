@@ -3,7 +3,7 @@
 
 Uso:  python3 -I scripts/build_dataset.py
 Input (locali, NON pubblicati): raw/yt_top.json, raw/yt_new.json, raw/ig_yasmina.json
-Output: data/youtube_comments.csv, data/instagram_comments.csv
+Output: dati/youtube_comments.csv, dati/instagram_comments.csv
 Pseudonimizzazione:
   - ogni autore -> yt_uNNN / ig_uNNN (numerazione per ordine cronologico del primo commento)
   - @menzioni di altri autori nel testo -> pseudonimo; menzioni di account sconosciuti -> @[account]
@@ -14,7 +14,7 @@ import csv, json, re, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-RAW, OUT = ROOT / "raw", ROOT / "data"
+RAW, OUT = ROOT / "raw", ROOT / "dati"
 # Nomi propri da oscurare nei testi (persone che non sono le protagoniste). L'elenco sta in un file locale
 # NON pubblicato (raw/name_scrub.txt, un nome per riga), per non riportare quei nomi nel repository.
 _f = ROOT / "raw" / "name_scrub.txt"
