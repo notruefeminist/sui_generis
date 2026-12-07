@@ -36,6 +36,11 @@ sono 44). Tabelle complete: [`analisi/results.md`](analisi/results.md).
     26 contro 13). La proporzione resta simile (circa metà verso altri commentatori), il livello assoluto no: dipende da
     dove si mette la soglia dell'insulto;
   - il secondo modello, rieseguito sullo stesso campione, si ripete al 83% (stance, κ 0,77).
+- Terzo codificatore, Claude Opus 5.5 (Medium) in una sessione in incognito, senza vedere le etichette degli altri, su tutti i
+  569 commenti: stance 68% con Claude (κ 0,54) e 71% con Gemini (κ 0,61); insulto 86% con Claude (κ 0,47) e 91% con Gemini
+  (κ 0,74). Su YouTube trova 106 insulti (Claude 42, Gemini 102) e 2,3 pro Yasmina per ogni pro Esmeralda (Claude 2,2,
+  Gemini 1,8). Quando prende posizione concorda con Claude sulla direzione 299 volte su 306. File in `etichette/opus/`
+  (l'analisi in prosa, `analisi_opus.md`, è arrivata troncata nel punto "Limiti").
   Il disaccordo principale sulla stance: un commento che difende una tesi senza giudicare le persone, si schiera o no?
   Dettagli: [`analisi/antigravity_tutto_il_dataset.md`](analisi/antigravity_tutto_il_dataset.md).
 
@@ -58,6 +63,7 @@ ciascuno possa valutare.
 | `etichette/run1_claude/` | prima analisi (dataset parziale, senza codebook scritto) |
 | `etichette/run2_claude/` | seconda analisi, con codebook, su tutto il dataset |
 | `etichette/human/` | campione di 110 commenti con le correzioni umane |
+| `etichette/opus/` | etichette e analisi del terzo modello (Claude Opus 5.5) |
 | `etichette/antigravity/` | etichette del secondo modello: sul campione e su tutti i commenti |
 | `analisi/` | tabelle e confronti |
 | `scripts/` | script per scaricare, costruire, analizzare e confrontare |
@@ -73,6 +79,7 @@ ciascuno possa valutare.
 | ruolo | modello | strumento | quando | note |
 |---|---|---|---|---|
 | Etichettatura Run 1 e Run 2, revisione assistita | Claude Sonnet 5.5 (`claude-sonnet-5-5`) | Claude Code | 7 dicembre 2026 | livello di ragionamento non registrato; la Run 1 è della stessa sessione di lavoro, ma il modello di quella run non è registrato in modo esplicito |
+| Terzo codificatore indipendente | Claude Opus 5.5 (Medium) | sessione in incognito | 7 dicembre 2026 | un'esecuzione sui 569 commenti, con lo stesso codebook; il prompt è in `etichette/opus/PROMPT.md` |
 | Secondo codificatore indipendente | Gemini 4 Hydrogen (Medium) | Antigravity CLI | 7 dicembre 2026 | due esecuzioni: campione di 110 e tutti i 569 commenti; prompt in [`etichette/antigravity/PROMPT.md`](etichette/antigravity/PROMPT.md); parametri di campionamento non controllabili |
 
 Entrambi i modelli hanno usato lo stesso codebook. Il secondo modello non ha visto le etichette di Claude. Le versioni dei
