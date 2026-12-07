@@ -20,15 +20,24 @@ Dati raccolti il 7 dicembre 2026: **497 commenti YouTube** e **72 Instagram**.
 | commenti con un insulto | 42 (8,5%) | 2 (2,8%) |
 
 Insulti su YouTube per bersaglio: 13 verso Esmeralda, 5 verso Yasmina, 21 verso altri commentatori o terzi, 2 verso il
-femminismo, 1 verso entrambe. Tabelle complete: [`analisi/results.md`](analisi/results.md).
+femminismo, 1 verso entrambe (seconda lettura di Claude; con le correzioni della revisione umana gli insulti su YouTube
+sono 44). Tabelle complete: [`analisi/results.md`](analisi/results.md).
 
 **Quanto sono affidabili le etichette**
 - Prima e seconda lettura di Claude (sui commenti in comune): stance 84%, focus 81%, insulti 90% di accordo.
 - Revisione umana di 110 commenti: confermate 109 (stance), 110 (focus), 108 (insulto). Partendo dalle etichette di
   Claude la conferma è una stima per eccesso.
-- Secondo modello (Gemini, via Antigravity), indipendente, sugli stessi 110: stance 63% (κ 0,49), focus 78% (κ 0,66),
-  insulto 91% (κ 0,62). Quando entrambi i modelli prendono posizione, 48 volte su 49 vanno nella stessa direzione.
-  Il disaccordo principale: un commento che difende una tesi senza giudicare le persone, si schiera o no?
+- Secondo modello (Gemini, via Antigravity), indipendente, che non ha visto le mie etichette:
+  - sul campione di 110: stance 63% (κ 0,49), focus 78% (κ 0,66), insulto 91% (κ 0,62);
+  - su **tutti i 569 commenti**: stance 58% (κ 0,45), focus 78% (κ 0,61), insulto 86% (κ 0,43). Quando entrambi i
+    modelli prendono posizione, vanno nella stessa direzione 223 volte su 229. Rapporto pro Yasmina / pro Esmeralda:
+    2,4 per Claude, 1,8 per il secondo modello;
+  - **gli insulti sono il punto più sensibile**: il secondo modello ne segnala 110 contro i 46 di Claude (verso Esmeralda
+    26 contro 13). La proporzione resta simile (circa metà verso altri commentatori), il livello assoluto no: dipende da
+    dove si mette la soglia dell'insulto;
+  - il secondo modello, rieseguito sullo stesso campione, si ripete al 83% (stance, κ 0,77).
+  Il disaccordo principale sulla stance: un commento che difende una tesi senza giudicare le persone, si schiera o no?
+  Dettagli: [`analisi/antigravity_tutto_il_dataset.md`](analisi/antigravity_tutto_il_dataset.md).
 
 Cosa se ne ricava sulla "_shitstorm_" non lo decide questo repository: i criteri non sono condivisi. I dati sono qui perché
 ciascuno possa valutare.
@@ -49,7 +58,7 @@ ciascuno possa valutare.
 | `etichette/run1_claude/` | prima analisi (dataset parziale, senza codebook scritto) |
 | `etichette/run2_claude/` | seconda analisi, con codebook, su tutto il dataset |
 | `etichette/human/` | campione di 110 commenti con le correzioni umane |
-| `etichette/antigravity/` | etichette del secondo modello sul campione |
+| `etichette/antigravity/` | etichette del secondo modello: sul campione e su tutti i commenti |
 | `analisi/` | tabelle e confronti |
 | `scripts/` | script per scaricare, costruire, analizzare e confrontare |
 
@@ -73,7 +82,8 @@ Servono solo Python 3 e nessuna libreria esterna.
 python3 -I scripts/build_merged.py       # ricostruisce dati/commenti_etichettati.csv
 python3 -I scripts/analyze.py            # tabelle e confronto Run 1 vs Run 2 -> analisi/results.md
 python3 -I scripts/compare_human.py      # esito della revisione umana -> analisi/human_review.md
-python3 -I scripts/compare_models.py etichette/antigravity/sample_labels_antigravity.csv antigravity
+python3 -I scripts/compare_models.py etichette/antigravity/sample_labels_antigravity.csv antigravity       # sul campione
+python3 -I scripts/compare_models_all.py etichette/antigravity/all_labels_antigravity.csv antigravity       # su tutto il dataset
 python3 -I scripts/label_with_llm.py ... # etichetta con un LLM locale o remoto (vedi l'intestazione dello script)
 ```
 `scripts/build_dataset.py` ricostruisce `dati/` dai dati grezzi, che per privacy non sono pubblicati: chi vuole

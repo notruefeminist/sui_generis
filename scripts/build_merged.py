@@ -7,7 +7,7 @@ ROOT = Path(__file__).resolve().parent.parent
 def rd(p): return list(csv.DictReader(open(ROOT/p, encoding="utf-8-sig")))
 def lab(p): return {r["comment_id"]: r for r in rd(p)}
 review = lab("etichette/human/review_sheet.csv")
-ag = lab("etichette/antigravity/sample_labels_antigravity.csv")
+ag = lab("etichette/antigravity/all_labels_antigravity.csv")
 cols = ["piattaforma","comment_id","tipo","autore","data_ora_utc","likes","testo",
         "stance","focus","insulto_verso","revisione_umana","stance_antigravity","focus_antigravity","insulto_antigravity",
         "stance_run1","focus_run1","insulto_run1"]
