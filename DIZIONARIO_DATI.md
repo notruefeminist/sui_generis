@@ -1,7 +1,7 @@
 # Dizionario dei dati
 
 ## `dati/commenti_etichettati.csv` — la tabella da aprire (una riga per commento)
-Si apre con Excel, Numbers o Fogli Google (codifica UTF-8).
+Si apre con Excel, Numbers o Google Sheets (codifica UTF-8).
 
 | colonna | significato |
 |---|---|

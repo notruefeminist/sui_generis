@@ -1,7 +1,7 @@
 # Commenti al dialogo Pani–Moretti ("Sui Generis", Torino)
 
-**C'è stata una "shitstorm"?** Questo repository contiene i dati, le regole di lettura, le etichette e gli script di
-un'analisi dei commenti al dialogo tra Yasmina Pani e Esmeralda Moretti (video YouTube e reel Instagram), così che
+**C'è stata una "_shitstorm_"?** Questo repository contiene i dati, le regole di lettura, le etichette e gli script di
+un'analisi dei commenti al dialogo tra Yasmina Pani e Esmeralda Moretti (video YouTube e reel Instagram; evento a Torino l'8 ottobre 2026), così che
 chiunque possa controllarla, contestarla o rifarla.
 
 > Le etichette le ha assegnate un modello (Claude), sono state riviste a mano su un campione e confrontate con un
@@ -30,12 +30,12 @@ femminismo, 1 verso entrambe. Tabelle complete: [`analisi/results.md`](analisi/r
   insulto 91% (κ 0,62). Quando entrambi i modelli prendono posizione, 48 volte su 49 vanno nella stessa direzione.
   Il disaccordo principale: un commento che difende una tesi senza giudicare le persone, si schiera o no?
 
-Cosa se ne ricava sulla "shitstorm" non lo decide questo repository: i criteri non sono condivisi. I dati sono qui perché
+Cosa se ne ricava sulla "_shitstorm_" non lo decide questo repository: i criteri non sono condivisi. I dati sono qui perché
 ciascuno possa valutare.
 
 ## Per iniziare, senza saper programmare
 1. Apri [`dati/commenti_etichettati.csv`](dati/commenti_etichettati.csv) e scaricalo (pulsante "Download raw file").
-2. Aprilo con Excel, Numbers o Fogli Google: una riga per commento, con testo ed etichette.
+2. Aprilo con Excel, Numbers o Google Sheets: una riga per commento, con testo ed etichette.
 3. Leggi il significato delle colonne in [`DIZIONARIO_DATI.md`](DIZIONARIO_DATI.md) e le regole in [`CODEBOOK.md`](CODEBOOK.md).
 4. Non sei d'accordo con un'etichetta? Apri una *issue* indicando `comment_id` e cosa cambieresti.
 
@@ -58,7 +58,7 @@ ciascuno possa valutare.
   ferma a 400 commenti; con `comment_sort=new` arriva a 497. Il dataset è l'unione.
 - **Instagram** (post `DgiEr8dIKRd`): API web privata con cookie di sessione, tramite uno script di esportazione
   (non incluso). 72 commenti. I commenti nascosti o filtrati dalla piattaforma non sono recuperabili.
-- Fotografia del 30 novembre – 7 dicembre 2026: i commenti cambiano e quelli cancellati non si vedono.
+- Istantanea del 30 novembre – 7 dicembre 2026: i commenti cambiano e quelli cancellati non si vedono.
 
 ## Privacy
 Commenti pubblici, ma dati personali di terzi. Nomi utente e @menzioni sono sostituiti da pseudonimi (`yt_uNNN`,
@@ -67,7 +67,7 @@ Restano in chiaro solo gli account delle due protagoniste. **Il testo non si pu�
 frase online può ritrovare l'autore. Se sei l'autore di un commento e vuoi toglierlo, apri una issue. I dati grezzi con i
 nomi reali non sono nel repository.
 
-## Rifare l'analisi
+## Replicare l'analisi
 Servono solo Python 3 e nessuna libreria esterna.
 ```bash
 python3 -I scripts/build_merged.py       # ricostruisce dati/commenti_etichettati.csv
@@ -77,7 +77,7 @@ python3 -I scripts/compare_models.py etichette/antigravity/sample_labels_antigra
 python3 -I scripts/label_with_llm.py ... # etichetta con un LLM locale o remoto (vedi l'intestazione dello script)
 ```
 `scripts/build_dataset.py` ricostruisce `dati/` dai dati grezzi, che per privacy non sono pubblicati: chi vuole
-rifare tutto da zero deve riscaricarli e potrà ottenere pseudonimi diversi.
+replicare tutto da zero deve riscaricarli e potrà ottenere pseudonimi diversi.
 
 ## Limiti
 - Revisione umana: una sola persona, su etichette già proposte da Claude (ancoraggio), su 110 commenti.
@@ -85,7 +85,7 @@ rifare tutto da zero deve riscaricarli e potrà ottenere pseudonimi diversi.
 - Run 1 e Run 2 sono dello stesso modello: il loro accordo misura la stabilità, non la correttezza.
 - Un commento non è una persona: pochi account scrivono molti commenti.
 - Chi commenta non rappresenta il pubblico. Non ci sono dati su altre piattaforme, storie o messaggi privati.
-- "Shitstorm" non ha una definizione operativa condivisa.
+- "_shitstorm_" non ha una definizione operativa condivisa.
 
 ## Licenza
 Codice (`scripts/`): MIT (`LICENSE`). Etichette, codebook e analisi: CC BY 4.0 (`LICENSE-DATA.md`). I testi dei
