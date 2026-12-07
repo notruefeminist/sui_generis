@@ -27,7 +27,7 @@ sono 44). Tabelle complete: [`analisi/results.md`](analisi/results.md).
 - Prima e seconda lettura di Claude (sui commenti in comune): stance 84%, focus 81%, insulti 90% di accordo.
 - Revisione umana di 110 commenti: confermate 109 (stance), 110 (focus), 108 (insulto). Partendo dalle etichette di
   Claude la conferma è una stima per eccesso.
-- Secondo modello (Gemini, via Antigravity), indipendente, che non ha visto le mie etichette:
+- Secondo modello (Gemini 4 Hydrogen, livello Medium, via Antigravity CLI), indipendente, che non ha visto le mie etichette:
   - sul campione di 110: stance 63% (κ 0,49), focus 78% (κ 0,66), insulto 91% (κ 0,62);
   - su **tutti i 569 commenti**: stance 58% (κ 0,45), focus 78% (κ 0,61), insulto 86% (κ 0,43). Quando entrambi i
     modelli prendono posizione, vanno nella stessa direzione 223 volte su 229. Rapporto pro Yasmina / pro Esmeralda:
@@ -68,6 +68,15 @@ ciascuno possa valutare.
 - **Instagram** (post `DgiEr8dIKRd`): API web privata con cookie di sessione, tramite uno script di esportazione
   (non incluso). 72 commenti. I commenti nascosti o filtrati dalla piattaforma non sono recuperabili.
 - Istantanea del 30 novembre – 7 dicembre 2026: i commenti cambiano e quelli cancellati non si vedono.
+
+## Modelli usati
+| ruolo | modello | strumento | quando | note |
+|---|---|---|---|---|
+| Etichettatura Run 1 e Run 2, revisione assistita | Claude Sonnet 5.5 (`claude-sonnet-5-5`) | Claude Code | 7 dicembre 2026 | livello di ragionamento non registrato; la Run 1 è della stessa sessione di lavoro, ma il modello di quella run non è registrato in modo esplicito |
+| Secondo codificatore indipendente | Gemini 4 Hydrogen (Medium) | Antigravity CLI | 7 dicembre 2026 | due esecuzioni: campione di 110 e tutti i 569 commenti; prompt in [`etichette/antigravity/PROMPT.md`](etichette/antigravity/PROMPT.md); parametri di campionamento non controllabili |
+
+Entrambi i modelli hanno usato lo stesso codebook. Il secondo modello non ha visto le etichette di Claude. Le versioni dei
+modelli possono essere ritirate o cambiare: le etichette prodotte sono salvate in questo repository proprio per questo.
 
 ## Privacy
 Commenti pubblici, ma dati personali di terzi. Nomi utente e @menzioni sono sostituiti da pseudonimi (`yt_uNNN`,

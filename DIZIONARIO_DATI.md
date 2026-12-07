@@ -14,7 +14,7 @@ Si apre con Excel, Numbers o Google Sheets (codifica UTF-8).
 | `testo` | testo del commento (nomi utente e @menzioni anonimizzati) |
 | `stance`, `focus`, `insulto_verso` | **etichetta finale**: seconda lettura di Claude, con le correzioni umane dove ci sono (vedi `CODEBOOK.md`) |
 | `revisione_umana` | solo per i 110 commenti del campione: `confermata` o `corretta` |
-| `*_antigravity` | etichette di un secondo modello (Gemini via Antigravity) su tutti i commenti, date senza vedere le mie |
+| `*_antigravity` | etichette di un secondo modello (Gemini 4 Hydrogen, Medium, via Antigravity CLI) su tutti i commenti, date senza vedere le mie |
 | `*_run1` | etichette della prima analisi di Claude (400 commenti YouTube + 60 Instagram) |
 
 Valori di `stance`: `pro_yasmina`, `pro_esmeralda`, `neutro_o_entrambe`, `tema_senza_schierarsi`, `off_topic`.
