@@ -1,0 +1,5 @@
+# Dati grezzi con nomi utente reali e mappa dei pseudonimi: NON vanno pubblicati
+raw/
+.DS_Store
+
+.idea/
